@@ -1,6 +1,6 @@
 function About() {
     return (
-        <section class="about" className="page">
+        <section className="page about">
             <h1>О Проекте!</h1>
             <p>Lorem ipsum dolor sit amet.</p>
 

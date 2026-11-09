@@ -1,9 +1,16 @@
 import { useState } from "react";
-import { useUser } from "../context/UserContext";
+// import { useUser } from "../context/UserContext";
 import { useRef } from "react";
+import useUserProfile from "../hooks/useUserProfile"; 
 
 function Settings() {
-    const { userName, setUserName, avatar, setAvatar } = useUser();
+    const { 
+        userName,
+        updateName, 
+        avatar, 
+        setAvatar,
+        removeAvatar 
+    } = useUserProfile();
 
     const [error, setError] = useState("");
     const fileInputRef = useRef();
@@ -32,13 +39,13 @@ function Settings() {
         reader.readAsDataURL(file);
     }
 
-    function removeAvatar() {
-        setAvatar("");
-        setError("");
-        if(fileInputRef.current) {
-            fileInputRef.current.value = "";
-        }    
-    }
+    // function removeAvatar() {
+    //     setAvatar("");
+    //     setError("");
+    //     if(fileInputRef.current) {
+    //         fileInputRef.current.value = "";
+    //     }    
+    // }
 
     return (
         <section className="page">
@@ -71,15 +78,17 @@ function Settings() {
             {error && (
                 <p className="form-error">{error}</p>
             )}
-            <label>
-                Имя пользователя:    
+            <div className="settings-field">
+                <label htmlFor="userName">
+                    Имя пользователя:    
+                </label>
                 <input type="text" 
-                value={userName} 
-                onChange={(event) => {
-                    setUserName(event.target.value)
-                }} />
-            </label>
-            <p>Установите имя: {userName}</p>
+                    value={userName} 
+                    onChange={(event) => {
+                        updateName(event.target.value)
+                }} 
+                />
+            </div>
         </section>
     );
 }

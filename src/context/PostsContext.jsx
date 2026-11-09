@@ -16,7 +16,7 @@ export function PostsProvider({children}) {
             id: 1,
             title: "text text text",
             text: "post post post",
-            author: "Viktor"
+            author: "Кирилл"
         },
     ]
     }); 

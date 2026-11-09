@@ -160,7 +160,7 @@ main {
 }
 
 .app.theme-dark .avatar {
-  background: #333;
+  background: #ccc;
 }
 
 
@@ -260,7 +260,7 @@ main {
 
 .post-form input, .post-form textarea {
   margin: 5px 0;
-  padding: 10px 0px;
+  padding: 10px;
 }
 
 .app.theme-dark .post-form input,
@@ -319,6 +319,9 @@ main {
 }
 
 /* SETTINGS */
+
+
+
 .settings-avatar {
   display: flex;
   gap: 20px;
@@ -347,8 +350,8 @@ main {
 }
 
 .app.theme-dark .avatar-placeholder {
-  background: #333;
-  color: #f5f5f5;
+  background: #ccc;
+  color: #111827;
 }
 
 .avatar-controls h2 {
@@ -396,5 +399,131 @@ label input {
 .app.theme-dark .theme-toggle {
   background: #333;
   color: #f5f5f5;
+}
+
+/* WEATHER */
+.weather {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0px 20px 30px rgba(0, 0, 0, 0.08);
+}
+
+.app.theme-dark .weather {
+  background: #2a2a2a;
+  box-shadow: 0px 20px 30px rgba(0, 0, 0, 0.4);
+}
+
+.weather h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.weather form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.weather form input {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.app.theme-dark .weather form input {
+  background: #1f1f1f;
+  color: #f5f5f5;
+  border-color: #444;
+}
+
+.weather form button {
+  background: #94618e;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.weather form button:hover {
+  background: #7d4f77;
+}
+
+.app.theme-dark .weather form button {
+  background: #5a3a58;
+  color: #f5f5f5;
+}
+
+.app.theme-dark .weather form button:hover {
+  background: #6e4669;
+}
+
+.weather > div {
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.app.theme-dark .weather > div {
+  background: #333;
+}
+
+.weather h3 {
+  margin: 0 0 15px;
+  font-size: 20px;
+  color: #94618e;
+}
+
+.app.theme-dark .weather h3 {
+  color: #d4a5cd;
+}
+
+.weather p {
+  margin: 8px 0;
+  color: #4b5563;
+  font-size: 15px;
+}
+
+.app.theme-dark .weather p {
+  color: #cccccc;
+}
+
+.empty-message {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.app.theme-dark .empty-message {
+  color: #aaa;
+}
+
+/* ABOUT */
+.about h1 {
+  margin: 0 0 15px;
+}
+
+.about p {
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.app.theme-dark .about p {
+  color: #cccccc;
+}
+
+.about img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-top: 20px;
 }
 

@@ -84,11 +84,11 @@ function Profile() {
                             {error}
                         </p>
                     )}
-                    <input type="text" placeholder="Заголовок" value={title} onChange={(event) => setTitle(event.target.value)} />
-                    <textarea placeholder="Текст поста" cols="75" value={text} onChange={(event) => setText(event.target.value)}></textarea>
+                    <input type="post-input" placeholder="Заголовок" value={title} onChange={(event) => setTitle(event.target.value)} />
+                    <textarea id='post-textarea' placeholder="Текст поста" cols='75' value={text} onChange={(event) => setText(event.target.value)}></textarea>
                     <button type="submit">Опубликовать</button>
                     {posts.length !== 0 ? (
-                        <button class="deleteAll-button" onClick={() => deletePosts()}>Очистить все посты</button>
+                        <button className="deleteAll-button" onClick={() => deletePosts()}>Очистить все посты</button>
                     ) : (
                         <span>
                         </span>
@@ -108,7 +108,7 @@ function Profile() {
                     />
                 )))
             ) : (
-                <p>
+                <p className="empty-message">
                     Опубликовать свой первый пост
                 </p>
                 )}
