@@ -39,14 +39,6 @@ function Settings() {
         reader.readAsDataURL(file);
     }
 
-    // function removeAvatar() {
-    //     setAvatar("");
-    //     setError("");
-    //     if(fileInputRef.current) {
-    //         fileInputRef.current.value = "";
-    //     }    
-    // }
-
     return (
         <section className="page">
             <h1>Настройки</h1>

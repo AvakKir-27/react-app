@@ -12,6 +12,7 @@ function Header() {
                 <Link className={`header-link theme-${theme}`} to="/settings">Настройки</Link>
                 <Link className={`header-link theme-${theme}`} to="/about">О Проекте</Link>
                 <Link className={`header-link theme-${theme}`} to="/weather">Погода</Link>
+                <Link className={`header-link theme-${theme}`} to="/currency">Курс валют</Link>
                 <button className="theme-toggle" onClick={toggleTheme}>
                     {theme === "light" ? "DARK" : "LIGHT"}
                 </button>

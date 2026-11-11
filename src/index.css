@@ -2,7 +2,9 @@
 * {
   box-sizing: border-box;
 }
-
+body::-webkit-scrollbar {
+  display: none;
+}
 body {
   margin: 0;
   padding: 0;
@@ -320,8 +322,6 @@ main {
 
 /* SETTINGS */
 
-
-
 .settings-avatar {
   display: flex;
   gap: 20px;
@@ -401,122 +401,123 @@ label input {
   color: #f5f5f5;
 }
 
-/* WEATHER */
-.weather {
-  background: white;
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0px 20px 30px rgba(0, 0, 0, 0.08);
+/* КУРС ВАЛЮТ */
+.currency {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
 }
-
-.app.theme-dark .weather {
-  background: #2a2a2a;
-  box-shadow: 0px 20px 30px rgba(0, 0, 0, 0.4);
-}
-
-.weather h2 {
-  margin: 0 0 20px;
-  font-size: 24px;
-}
-
-.weather form {
+.currency-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+  flex-direction: column;
+  gap: 12px;
+}
+.currency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 2px solid #94618e;
+  background: #fff;
+  color: #222;
+  border-radius: 10px;
 }
 
-.weather form input {
-  flex: 1;
-  min-width: 180px;
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: inherit;
-}
-
-.app.theme-dark .weather form input {
-  background: #1f1f1f;
+.app.theme-dark .currency-item {
+  background: #2a2a2a;
   color: #f5f5f5;
   border-color: #444;
 }
 
-.weather form button {
-  background: #94618e;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 15px;
-  cursor: pointer;
-  transition: background-color 0.3s;
+.currency-item h3,
+.currency-item p {
+  margin: 5px 0;
+}
+.currency-item strong {
+  font-size: 20px;
 }
 
-.weather form button:hover {
-  background: #7d4f77;
+/* WEATHER forecast */
+
+.weather {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  background-color: #fff;
+  color: #222;
 }
 
-.app.theme-dark .weather form button {
-  background: #5a3a58;
+.app.theme-dark .weather {
+  background: #2a2a2a;
+  border-color: #444;
+}
+.app.theme-dark .weather h2 {
   color: #f5f5f5;
 }
 
-.app.theme-dark .weather form button:hover {
-  background: #6e4669;
+.weather-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
 }
-
-.weather > div {
-  background: #f3f4f6;
-  border-radius: 12px;
-  padding: 20px;
+.weather-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
 }
+.app.theme-dark .weather-form input {
+  background: #2a2a2a;
+  color: #f5f5f5;
+  border: 1px solid #444;
 
-.app.theme-dark .weather > div {
+}
+.weather-form button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #94618e;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+.weather-details {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f1f4f8;
+}
+.app.theme-dark .weather-details {
   background: #333;
+  color: white;
 }
-
-.weather h3 {
-  margin: 0 0 15px;
-  font-size: 20px;
-  color: #94618e;
-}
-
-.app.theme-dark .weather h3 {
-  color: #d4a5cd;
-}
-
-.weather p {
-  margin: 8px 0;
-  color: #4b5563;
-  font-size: 15px;
-}
-
-.app.theme-dark .weather p {
-  color: #cccccc;
-}
-
-.empty-message {
-  color: #6b7280;
-  font-style: italic;
-}
-
-.app.theme-dark .empty-message {
-  color: #aaa;
+.weather-error {
+  color: #c62828;
 }
 
 /* ABOUT */
+
+.about-info {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  background-color: #fff;
+  color: #222;
+}
+.app.theme-dark .about-info {
+  background: #2a2a2a;
+  border-color: #444;
+  color: #cccccc;
+}
+
 .about h1 {
   margin: 0 0 15px;
 }
 
 .about p {
-  color: #4b5563;
   line-height: 1.6;
-}
-
-.app.theme-dark .about p {
-  color: #cccccc;
 }
 
 .about img {
@@ -527,3 +528,11 @@ label input {
   margin-top: 20px;
 }
 
+.empty-message {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.app.theme-dark .empty-message {
+  color: #aaa;
+}
