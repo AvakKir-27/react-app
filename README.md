@@ -1,16 +1,198 @@
-# React + Vite
+# Social Network
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебный проект на React — соцсеть для общения: посты с картинками, редактирование, лайки/репосты, профиль, погода, курс валют и развлечения.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Запуск проекта
 
-## React Compiler
+### Требования
+- Windows 10/11
+- PowerShell
+- Node.js LTS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Пошаговая установка (с нуля)
 
-## Expanding the ESLint configuration
+> ⚠️ Команды нужно выполнять **снизу вверх** — от установки Node.js до запуска dev-сервера.
+> В этом README они уже идут в правильном порядке выполнения.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**1. Установить Node.js LTS**
+```powershell
+winget install OpenJS.NodeJS.LTS
+```
+
+**2. Разрешить выполнение скриптов в PowerShell**
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+**3. Создать проект Vite** (если проект ещё не создан — если уже есть, пропусти этот шаг и переходи к `npm install`)
+```powershell
+npm create vite@latest
+```
+
+**4. Перейти в папку проекта**
+```powershell
+cd vite-project
+```
+
+**5. Установить зависимости** (включая роутер)
+```powershell
+npm install
+npm install react-router-dom
+```
+
+**6. Запустить dev-сервер**
+```powershell
+npm run dev
+```
+
+После запуска открыть в браузере: **http://localhost:5173**
+
+### Если проект уже есть (текущий вариант)
+
+```powershell
+cd путь\до\vite-project
+npm install
+npm install react-router-dom
+npm run dev
+```
+
+---
+
+## ✨ Что сделано в проекте
+
+### Функционал
+- **Посты** — создание, редактирование прямо в карточке, удаление (только в профиле, лента без удаления).
+- **Картинки в постах** — загрузка файла (до 1 МБ), превью в форме, отображение в карточке поста, кнопка «Убрать».
+- **Черновики** — незавершённый пост автоматически сохраняется в `localStorage`, восстанавливается при возврате на страницу. Бейдж «Черновик сохранён».
+- **Предпросмотр поста** — кнопка «Предпросмотр» показывает пост в пунктирной рамке ещё до публикации (без лайков и кнопок управления).
+- **Лайки и репосты** — toggle-логика: клик +1, повторный клик −1. Накрутить нельзя. Сохраняется в `localStorage`.
+- **Дата и время публикации** — выводится под автором в формате «17 декабря 2026 г., 00:31». У изменённых постов добавляется «· изменено».
+- **Профиль** — имя, никнейм, описание, аватарка. Всё редактируется в настройках и сохраняется.
+- **Аватарка** — корректно кропится в круг (`object-fit: cover`), сохраняется между сессиями.
+- **Тёмная и светлая темы** — переключение в шапке, сохраняется в `localStorage`.
+- **Погода** — Open-Meteo API (геокодинг + текущая погода).
+- **Курс валют** — ЦБ РФ (`cbr-xml-daily.ru`), с индикацией роста/падения (`+` / `−`).
+- **Развлечения** — случайный анекдот (JokeAPI v2 `lang=ru`) и цитата дня (DummyJSON), с цепочкой фолбэков и локальным пулом на случай недоступности API.
+- **О проекте** — оформленная страница: описание, сетка фич, стек технологий.
+
+### Исправленные баги
+- `UserContext.jsx`: опечатка `localStorage.getItem("avater")` → `"avatar"` (из-за неё аватар слетал после перезагрузки).
+- `ProfileCard.jsx`: добавлен класс `.profile-avatar` со стилями (`width/height 100%`, `object-fit: cover`, `border-radius: 50%`), центрирование буквы-заглушки.
+- `Settings.jsx`: проверка размера файла `!file.size > 1024 * 1024` → `file.size > 1024 * 1024` (раньше условие никогда не срабатывало).
+- `Profile.jsx`: `type="post-input"` → `type="text"`; кнопка «Очистить все посты» получила `type="button"` (раньше сабмитила форму); поля `title`/`text` тримятся через `.trim()`.
+- `CurrencyPage.jsx`: добавлен `key={currency.code}` в `.map()`, разница курса вынесена в `.currency-diff` с классами `.up` / `.down` / `.same`.
+- `PostsContext.jsx`: убран лишний импорт `Children`.
+- `Post.jsx`: добавлена дата `createdAt`, вывод «изменено» по `editedAt`.
+- `Actions.jsx`: переписан под пропсы, состояние хранится в посте, а не локально.
+
+---
+
+## 🧱 Стек технологий
+
+- React 18
+- React Router DOM
+- Context API (Theme / User / Posts)
+- localStorage
+- Fetch API
+- CSS (без библиотек)
+- Vite
+
+---
+
+## 📁 Структура проекта
+
+```
+vite-project/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Actions.jsx          # лайки и репосты
+│   │   ├── Header.jsx           # шапка + навигация (NavLink)
+│   │   ├── Post.jsx             # карточка поста + инлайн-редактор
+│   │   ├── ProfileCard.jsx      # карточка профиля
+│   │   └── Weather.jsx          # виджет погоды
+│   ├── context/
+│   │   ├── PostsContext.jsx     # посты, лайки, репосты, editPost
+│   │   ├── ThemeContext.jsx     # light/dark тема
+│   │   └── UserContext.jsx      # имя, никнейм, описание, аватар
+│   ├── hooks/
+│   │   └── useUserProfile.js    # удобные сеттеры профиля
+│   ├── pages/
+│   │   ├── About.jsx            # о проекте
+│   │   ├── CurrencyPage.jsx     # курс валют
+│   │   ├── FunPage.jsx          # анекдоты / цитаты (работает с V P N)
+│   │   ├── Home.jsx             # лента
+│   │   ├── Profile.jsx          # профиль + форма нового поста
+│   │   ├── Settings.jsx         # настройки профиля
+│   │   └── WeatherPage.jsx      # страница погоды
+│   ├── App.jsx                  # роутинг
+│   ├── App.css
+│   ├── index.css                # общие стили (светлая/тёмная темы)
+│   └── main.jsx                 # точка входа
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+---
+
+## ⚙️ Особенности реализации
+
+### Контексты
+- **ThemeContext** — тема `light`/`dark`, сохраняется в `localStorage`.
+- **UserContext** — `userName`, `nickname`, `description`, `avatar`. Всё в `localStorage`.
+- **PostsContext** — массив постов, `toggleLike`, `toggleRepost`, `editPost`. Автосохранение в `localStorage`.
+
+### Роутинг
+- `/` — Главная (лента, без удаления)
+- `/profile` — Профиль (форма нового поста, редактирование, удаление)
+- `/settings` — Настройки (аватар, имя, никнейм, описание)
+- `/about` — О проекте
+- `/weather` — Погода
+- `/currency` — Курс валют
+- `/fun` — Развлечения (анекдоты и цитаты) vpn
+
+### API и фолбэки
+- **Погода:** `geocoding-api.open-meteo.com` + `api.open-meteo.com`.
+- **Курс валют:** `www.cbr-xml-daily.ru/daily_json.js`.
+- **Анекдоты:** `v2.jokeapi.dev/joke/Any?lang=ru` → `official-joke-api.appspot.com/random_joke` → локальный пул.
+- **Цитаты:** `dummyjson.com/quotes/random` → `api.quotable.io/random` → локальный пул.
+
+Таймаут запроса — 6 секунд (`AbortController`). Если API недоступен, страница не пустует — подставляется локальный анекдот/цитата.
+
+### Ограничения
+- Заголовок поста — до 80 символов.
+- Текст поста — до 500 символов.
+- Описание профиля — до 200 символов.
+- Картинка — до 1 МБ, только `image/*`.
+
+---
+
+## 🎨 Палитра
+
+| Назначение | Цвет |
+|------------|------|
+| Основной акцент | `#94618e` |
+| Тёмный акцент | `#5a3a58` |
+| Фон тёмной шапки | `#442d42` |
+| Фон светлой темы | `#f4decb` |
+| Фон тёмной темы | `#1f1f1f` |
+| Карточки (dark) | `#2a2a2a` |
+| Опасность (удаление) | `#c0392b` |
+
+---
+
+## 🧪 Проверка после запуска
+
+1. **Настройки** → сменить имя/никнейм/описание/аватар → перейти в **Профиль** — всё отображается.
+2. **Профиль** → создать пост с картинкой → кнопка «Предпросмотр» → «Опубликовать».
+3. **Профиль** → «Редактировать» у поста → изменить → «Сохранить» → появится «· изменено».
+4. **Профиль** → начать новый пост, не публиковать, уйти на главную и вернуться — черновик на месте.
+5. **Главная** → лайкнуть пост → `+1`, лайкнуть ещё раз → `−1` (без накрутки).
+6. **Главная** → у поста нет кнопки «Удалить» (удаление только в профиле).
+7. **Курс валют** → цифры с `+`/`−` (рост/падение), без предупреждений в консоли.
+8. **Развлечения** → табы «Анекдот» / «Цитата дня» → «Ещё» → каждый раз новый контент.
+9. **Шапка** → активный пункт меню подсвечен; переключение темы работает.
+```
