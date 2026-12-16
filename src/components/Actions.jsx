@@ -1,18 +1,28 @@
 import { useState } from "react";
-function Actions() {
-    const [likes, setLikes] = useState(0);
-    const [reposts, setReposts] = useState(0);
-
+function Actions({
+    likes = 0,
+    reposts = 0,
+    likedByMe = false,
+    repostedByMe = false,
+    onToggleLike,
+    onToggleRepost,
+}) {
     return (
         <div className="actions">
-            <button onClick={() => setLikes(likes + 1)}>
-                &#10084;{likes}
+            <button
+                className={likedByMe ? "action-active" : ""}
+                onClick={onToggleLike}
+            >
+                &#10084; {likes}
             </button>
-            <button onClick={() => setReposts(reposts + 1)}>
+            <button
+                className={repostedByMe ? "action-active" : ""}
+                onClick={onToggleRepost}
+            >
                 🔁 {reposts}
             </button>
         </div>
-    )
+    );
 }
 
 export default Actions;

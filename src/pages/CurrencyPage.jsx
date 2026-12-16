@@ -38,7 +38,6 @@ function CurrencyPage() {
         getCurrencies();
     }, []);
 
-
     return (
         <section className="currency">
             <h2>Курсы валют ЦБ РФ</h2>
@@ -46,23 +45,44 @@ function CurrencyPage() {
             {error && <p>{error}</p>}
             {!loading && !error && (
                 <>
-                    <p>Дата обновления:
-                        {new Date(date).toLocaleDateString('ru-RU')}
+                    <p>
+                        Дата обновления:{" "}
+                        {new Date(date).toLocaleDateString("ru-RU")}
                     </p>
                     <div className="currency-list">
                         {currencies.map((currency) => {
-                            const difference = currency.value - currency.previous;
+                            const difference =
+                                currency.value - currency.previous;
+                            const diffClass =
+                                difference > 0
+                                    ? "up"
+                                    : difference < 0
+                                    ? "down"
+                                    : "same";
+                            const diffSymbol =
+                                difference > 0
+                                    ? "+"
+                                    : difference < 0
+                                    ? "−"
+                                    : "—";
                             return (
-                                <div className="currency-item">
+                                <div
+                                    className="currency-item"
+                                    key={currency.code}
+                                >
                                     <div>
                                         <h3>{currency.code}</h3>
                                         <p>{currency.name}</p>
                                     </div>
                                     <div>
-                                        <strong>{currency.value.toFixed(2)}Руб</strong>
-                                        <p>{difference > 0 ? "+" : difference < 0 ? "-" : "——"}
-                                        {" "}
-                                        {Math.abs(difference).toFixed(4)} Руб
+                                        <strong>
+                                            {currency.value.toFixed(2)} ₽
+                                        </strong>
+                                        <p
+                                            className={`currency-diff ${diffClass}`}
+                                        >
+                                            {diffSymbol}{" "}
+                                            {Math.abs(difference).toFixed(4)} ₽
                                         </p>
                                     </div>
                                 </div>

@@ -1,28 +1,44 @@
 import { useUser } from "../context/UserContext";
 
 function useUserProfile() {
-        const { 
-            userName, 
-            setUserName, 
-            avatar, 
-            setAvatar 
-        } = useUser();
+    const {
+        userName,
+        setUserName,
+        nickname,
+        setNickname,
+        description,
+        setDescription,
+        avatar,
+        setAvatar,
+    } = useUser();
 
-        function updateName(newName) {
-            setUserName(newName.trim());
-        }
+    function updateName(newName) {
+        setUserName(newName);
+    }
 
-        function removeAvatar() {
-            setAvatar("");
-        }
+    function updateNickname(newNick) {
+        setNickname(newNick.replace(/^@/, ""));
+    }
 
-        return {
-            userName,
-            avatar,
-            updateName,
-            setAvatar,
-            removeAvatar
-        }
+    function updateDescription(newDescription) {
+        setDescription(newDescription);
+    }
+
+    function removeAvatar() {
+        setAvatar("");
+    }
+
+    return {
+        userName,
+        nickname,
+        description,
+        avatar,
+        updateName,
+        updateNickname,
+        updateDescription,
+        setAvatar,
+        removeAvatar,
+    };
 }
 
 export default useUserProfile;
