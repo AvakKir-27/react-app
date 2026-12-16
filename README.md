@@ -122,7 +122,7 @@ vite-project/
 │   ├── pages/
 │   │   ├── About.jsx            # о проекте
 │   │   ├── CurrencyPage.jsx     # курс валют
-│   │   ├── FunPage.jsx          # анекдоты / цитаты
+│   │   ├── FunPage.jsx          # анекдоты / цитаты (работает с V P N)
 │   │   ├── Home.jsx             # лента
 │   │   ├── Profile.jsx          # профиль + форма нового поста
 │   │   ├── Settings.jsx         # настройки профиля
@@ -152,7 +152,7 @@ vite-project/
 - `/about` — О проекте
 - `/weather` — Погода
 - `/currency` — Курс валют
-- `/fun` — Развлечения (анекдоты и цитаты)
+- `/fun` — Развлечения (анекдоты и цитаты) vpn
 
 ### API и фолбэки
 - **Погода:** `geocoding-api.open-meteo.com` + `api.open-meteo.com`.
